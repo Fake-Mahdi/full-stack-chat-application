@@ -1,0 +1,1 @@
+export { default } from "file:///C:/Users/PcGamerCasa.Ma/Downloads/ROUTER/Final-version-main/nuxtjs/node_modules/@nuxt/vite-builder/dist/runtime/client.manifest.mjs"

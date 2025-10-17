@@ -1,0 +1,27 @@
+{
+  "name": "nuxtjs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nuxt dev --host 0.0.0.0 --port 3000",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "crypto-js": "^4.2.0",
+    "jsrsasign": "^11.1.0",
+    "nuxt": "^3.12.4",
+    "socket.io-client": "^4.8.1",
+    "sweetalert2": "^11.15.10",
+    "vue": "^3.4.34",
+    "vuex": "^4.0.2"
+  },
+  "devDependencies": {
+    "@types/jsrsasign": "^10.5.15"
+  }
+}

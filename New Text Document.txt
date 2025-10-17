@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+  nuxt:
+    build: ./nuxtjs
+    ports:
+      - "3000:3000"
+    depends_on:
+      - express
+    environment:
+      - API_URL=http://localhost:4000
+
+  express:
+    build: ./express
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mysql
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=
+      - MYSQL_DATABASE=app
+    networks:
+      - app-network
+
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ""
+      MYSQL_DATABASE: app
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ""
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./app.mysql:/docker-entrypoint-initdb.d/app.mysql:ro
+    networks:
+      - app-network
+
+volumes:
+  mysql_data:
+
+networks:
+  app-network:
+    driver: bridge
